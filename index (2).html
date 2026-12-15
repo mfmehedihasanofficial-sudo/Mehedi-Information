@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d16" />
+  <title>MEHEDI HASAN (মেহেদী হাসান) — NFC Digital Business Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #060b13;
+      --bg-1: #0c1524;
+      --card: rgba(15, 25, 42, 0.88);
+      --card-2: rgba(20, 34, 56, 0.92);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-strong: rgba(52, 211, 153, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.15), transparent 40%),
+        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px 104px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--card-2);
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-banner {
+      height: 98px;
+      background:
+        linear-gradient(125deg, rgba(16, 185, 129, 0.34), rgba(14, 165, 233, 0.28)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 10px, transparent 10px 20px);
+      position: relative;
+    }
+
+    .profile-body {
+      padding: 0 18px 20px;
+      margin-top: -42px;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      border: 3px solid var(--bg-1);
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #041016;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    h1.name-en {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .name-bn {
+      font-size: 16px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin: 2px 0 6px;
+    }
+
+    .role {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .bio {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .location {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-head span.count {
+      color: #6ee7b7;
+      letter-spacing: 0.2px;
+      text-transform: none;
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .contact-box {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-info {
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .mini-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn.accent {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.36);
+      color: #6ee7b7;
+    }
+
+    .highlight-card {
+      padding: 16px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background:
+        linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 25, 42, 0.94));
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+
+    .tag-featured {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .highlight-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .highlight-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04120c;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .payment-list {
+      padding: 12px 14px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+    }
+
+    .pay-name {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .pay-num {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .pay-empty {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .link-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 17px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-item:hover {
+      border-color: var(--line-strong);
+      background: var(--card-2);
+      transform: translateY(-1px);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .social-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .social-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nid-box {
+      padding: 15px;
+    }
+
+    .nid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .nid-cell {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .nid-cell.full {
+      grid-column: 1 / -1;
+    }
+
+    .nid-k {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .nid-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(7, 13, 22, 0.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px;
+      z-index: 40;
+    }
+
+    .bottom-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .bar-btn {
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .bar-btn.primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #04120c;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d1726;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #070e18;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%) translateY(16px);
+      background: #10b981;
+      color: #04120c;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="badge"><span class="dot"></span> NFC DIGITAL CARD</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="qrOpenBtn" title="QR Code">▦</button>
+        <button class="icon-btn" id="shareBtn" title="Share Link">↗</button>
+        <button class="icon-btn" id="adminGearBtn" title="Admin Panel">⚙</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hero-banner"></div>
+      <div class="profile-body">
+        <div class="avatar-row">
+          <div class="avatar" id="avatarBox">MH</div>
+          <div class="quick-pills" id="quickPills"></div>
+        </div>
+        <h1 class="name-en" id="nameEn">MEHEDI HASAN</h1>
+        <div class="name-bn" id="nameBn">মেহেদী হাসান</div>
+        <div class="role" id="roleText">Web & App Developer • Founder, Cumilla Blood Group</div>
+        <p class="bio" id="bioText">স্মার্টফোন থেকেই ওয়েব অ্যাপ, কমিউনিটি প্ল্যাটফর্ম ও অ্যান্ড্রয়েড প্রোটোটাইপ তৈরি করি।</p>
+        <div class="location" id="locationText">📍 চোত্তাপুকুরিয়া, ভাউকসার ইউনিয়ন, বরুড়া, কুমিল্লা</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>DIRECT CONTACT</span><span>Call / WhatsApp / imo</span></div>
+    <div class="card">
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+
+    <div class="section-head"><span>HIGHLIGHTED PROJECT</span><span>Featured</span></div>
+    <div class="highlight-card" id="highlightCard"></div>
+
+    <div class="section-head"><span>PAYMENT & SUPPORT</span><span>bKash / Nagad / Rocket</span></div>
+    <div class="card">
+      <div class="payment-list" id="paymentList"></div>
+    </div>
+
+    <div class="section-head"><span>SOCIAL & PROFILE LINKS</span><span class="count" id="socialCount">7 Links</span></div>
+    <div class="link-list" id="socialList"></div>
+
+    <div id="publicNidSection" class="hidden">
+      <div class="section-head"><span>NATIONAL ID (NID)</span><span>Public View</span></div>
+      <div class="card">
+        <div class="nid-box">
+          <div class="nid-grid" id="publicNidGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-brand">
+      <strong id="footerName">মেহেদী হাসান (MEHEDI HASAN)</strong>
+      <span>NFC Digital Business Card</span>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="bar-btn primary" id="saveVcardBtn">＋ Save Contact</button>
+      <button class="bar-btn" id="nfcTestBtn">))) NFC Test</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="infoModalTitle">Modal</h3>
+        <button class="icon-btn" id="closeInfoModal">✕</button>
+      </div>
+      <div id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">Admin Panel</h3>
+        <button class="icon-btn" id="closeAdminModal">✕</button>
+      </div>
+
+      <div id="adminLoginView">
+        <div class="field">
+          <label for="adminPassInput">Admin Password</label>
+          <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <button class="btn-primary" id="adminLoginBtn">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminPanelView" class="hidden">
+        <div class="tabs" id="adminTabs">
+          <button class="tab-btn active" data-tab="profile">1. পরিচয়</button>
+          <button class="tab-btn" data-tab="contact">2. যোগাযোগ</button>
+          <button class="tab-btn" data-tab="project">3. প্রজেক্ট ও পেমেন্ট</button>
+          <button class="tab-btn" data-tab="social">4. সোশ্যাল লিংক</button>
+          <button class="tab-btn" data-tab="nid">5. NID ও নিরাপত্তা</button>
+        </div>
+        <div id="adminTabBody"></div>
+        <div class="row-actions" style="margin-top:14px;">
+          <button class="btn-primary" id="saveAdminBtn">সব পরিবর্তন সেভ করুন</button>
+          <button class="mini-btn" id="resetDefaultBtn">রিসেট</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mehedi_nfc_card_v1";
+    const DEFAULT_DATA = {
+      adminPassword: "cbs25:02665040",
+      profile: {
+        nameEn: "MEHEDI HASAN",
+        nameBn: "মেহেদী হাসান",
+        role: "Web & App Developer • Founder, Cumilla Blood Group",
+        bio: "স্মার্টফোন থেকেই ওয়েব অ্যাপ, কমিউনিটি প্ল্যাটফর্ম ও অ্যান্ড্রয়েড প্রোটোটাইপ তৈরি করি।",
+        location: "চোত্তাপুকুরিয়া, ভাউকসার ইউনিয়ন, বরুড়া, কুমিল্লা",
+        avatarUrl: "",
+        pills: ["Web & PWA", "Android", "Cumilla"]
+      },
+      contacts: {
+        phone1: "01622029440",
+        phone2: "01822469475",
+        email1: "vivo.2912512gb@gmail.com",
+        email2: "mfmehedihasanofficial@gmail.com"
+      },
+      highlightedProject: {
+        badge: "HIGHLIGHTED COMMUNITY PWA",
+        title: "কুমিল্লা ব্লাড গ্রুপ (Cumilla Blood Group)",
+        desc: "কুমিল্লা অঞ্চলের জরুরি রক্তদাতা ও ব্লাড ডোনেশন সমন্বয়ের ওয়েব অ্যাপ ও প্রোগ্রেসিভ ওয়েব অ্যাপ্লিকেশন।",
+        url: "https://vivo2912512gb-ux.github.io/cumilla-blood-group/"
+      },
+      payments: {
+        bkash: "01822469475",
+        nagad: "",
+        rocket: ""
+      },
+      socials: [
+        { id: "fb", name: "Facebook", handle: "Mehedi Hasan", url: "https://www.facebook.com/share/1A4kACsBQZ/", icon: "f" },
+        { id: "tt", name: "TikTok", handle: "@blp67333", url: "https://www.tiktok.com/@blp67333", icon: "♪" },
+        { id: "ig", name: "Instagram", handle: "@mfmehedihasanofficial", url: "https://www.instagram.com/mfmehedihasanofficial/", icon: "◎" },
+        { id: "rn", name: "RedNote", handle: "Xiaohongshu", url: "https://xhslink.com/m/82pxBH3VPSS", icon: "📕" },
+        { id: "x", name: "X", handle: "@mfHasan67515", url: "https://x.com/mfHasan67515", icon: "𝕏" },
+        { id: "th", name: "Threads", handle: "@mehedi595291", url: "https://www.threads.com/@mehedi595291", icon: "@" },
+        { id: "hp", name: "Hopenity", handle: "@mehedihasan.794", url: "https://hopenity.com/mehedihasan.794", icon: "🌐" }
+      ],
+      nid: {
+        publicVisible: false,
+        nidNo: "6933367481",
+        nameBn: "মেহেদী হাসান",
+        nameEn: "MEHEDI HASAN",
+        father: "বিল্লাল হোসেন",
+        mother: "মিনুয়ারা বেগম",
+        dob: "03 May 2008",
+        bloodGroup: "A+",
+        birthPlace: "কুমিল্লা",
+        issueDate: "২৯/১১/২০২৬",
+        address: "বাসা/হোল্ডিং: গফুরের বাড়ি, গ্রাম/রাস্তা: চোত্তাপুকুরিয়া, মুগগাঁও, ডাকঘর: ভাউকসার ৩৫০০, বরুড়া, কুমিল্লা"
+      }
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) },
+          contacts: { ...DEFAULT_DATA.contacts, ...(parsed.contacts || {}) },
+          highlightedProject: { ...DEFAULT_DATA.highlightedProject, ...(parsed.highlightedProject || {}) },
+          payments: { ...DEFAULT_DATA.payments, ...(parsed.payments || {}) },
+          socials: Array.isArray(parsed.socials) && parsed.socials.length ? parsed.socials : structuredClone(DEFAULT_DATA.socials),
+          nid: { ...DEFAULT_DATA.nid, ...(parsed.nid || {}) }
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadData();
+    let unlocked = false;
+    let activeTab = "profile";
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label = "কপি হয়েছে") {
+      if (!text) return showToast("কোনো নম্বর বা তথ্য দেওয়া নেই");
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast(`${label}: ${text}`);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const { profile, contacts, highlightedProject, payments, socials, nid } = state;
+
+      document.title = `${profile.nameEn} (${profile.nameBn}) — NFC Digital Business Card`;
+      document.getElementById("nameEn").textContent = profile.nameEn;
+      document.getElementById("nameBn").textContent = profile.nameBn;
+      document.getElementById("roleText").textContent = profile.role;
+      document.getElementById("bioText").textContent = profile.bio;
+      document.getElementById("locationText").textContent = `📍 ${profile.location}`;
+      document.getElementById("footerName").textContent = `${profile.nameBn} (${profile.nameEn})`;
+
+      const avatarBox = document.getElementById("avatarBox");
+      if (profile.avatarUrl && profile.avatarUrl.trim()) {
+        avatarBox.innerHTML = `<img src="${escapeHtml(profile.avatarUrl.trim())}" alt="${escapeHtml(profile.nameEn)}" />`;
+      } else {
+        const initials = (profile.nameEn || "MH").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        avatarBox.textContent = initials || "MH";
+      }
+
+      const pillsEl = document.getElementById("quickPills");
+      pillsEl.innerHTML = (profile.pills || [])
+        .filter(Boolean)
+        .map(p => `<span class="pill">${escapeHtml(p)}</span>`)
+        .join("");
+
+      const phones = [
+        { label: "Mobile & imo / WhatsApp (1)", val: contacts.phone1 },
+        { label: "Mobile & imo / WhatsApp (2)", val: contacts.phone2 }
+      ].filter(x => x.val);
+
+      const emails = [
+        { label: "Email (Primary)", val: contacts.email1 },
+        { label: "Email (Official)", val: contacts.email2 }
+      ].filter(x => x.val);
+
+      const contactGrid = document.getElementById("contactGrid");
+      contactGrid.innerHTML = [
+        ...phones.map(p => {
+          const clean = p.val.replace(/[^0-9+]/g, "");
+          const waNum = clean.startsWith("0") ? "88" + clean : clean;
+          return `
+            <div class="contact-box">
+              <div class="contact-info">
+                <div class="contact-label">${escapeHtml(p.label)}</div>
+                <div class="contact-value">${escapeHtml(p.val)}</div>
+              </div>
+              <div class="mini-btns">
+                <a class="mini-btn accent" href="tel:${escapeHtml(clean)}">কল</a>
+                <a class="mini-btn" href="https://wa.me/${escapeHtml(waNum)}" target="_blank" rel="noopener">WA</a>
+                <button class="mini-btn" onclick="copyText('${escapeHtml(p.val)}', 'নম্বর কপি হয়েছে')">কপি</button>
+              </div>
+            </div>
+          `;
+        }),
+        ...emails.map(e => `
+          <div class="contact-box">
+            <div class="contact-info">
+              <div class="contact-label">${escapeHtml(e.label)}</div>
+              <div class="contact-value">${escapeHtml(e.val)}</div>
+            </div>
+            <div class="mini-btns">
+              <a class="mini-btn accent" href="mailto:${escapeHtml(e.val)}">মেইল</a>
+              <button class="mini-btn" onclick="copyText('${escapeHtml(e.val)}', 'ইমেইল কপি হয়েছে')">কপি</button>
+            </div>
+          </div>
+        `)
+      ].join("");
+
+      document.getElementById("highlightCard").innerHTML = `
+        <span class="tag-featured">${escapeHtml(highlightedProject.badge || "HIGHLIGHTED PROJECT")}</span>
+        <h2 class="highlight-title">${escapeHtml(highlightedProject.title)}</h2>
+        <p class="highlight-desc">${escapeHtml(highlightedProject.desc)}</p>
+        <div class="row-actions">
+          <a class="btn-primary" href="${escapeHtml(highlightedProject.url)}" target="_blank" rel="noopener">ওয়েব অ্যাপ ওপেন করুন ↗</a>
+          <button class="mini-btn" onclick="copyText('${escapeHtml(highlightedProject.url)}', 'প্রজেক্ট লিংক কপি হয়েছে')">কপি</button>
+        </div>
+      `;
+
+      const payItems = [
+        { key: "bkash", label: "bKash (বিকাশ)", val: payments.bkash },
+        { key: "nagad", label: "Nagad (নগদ)", val: payments.nagad },
+        { key: "rocket", label: "Rocket (রকেট)", val: payments.rocket }
+      ];
+
+      document.getElementById("paymentList").innerHTML = payItems.map(item => `
+        <div class="pay-row">
+          <div>
+            <div class="pay-name">${escapeHtml(item.label)}</div>
+            ${item.val
+              ? `<div class="pay-num">${escapeHtml(item.val)}</div>`
+              : `<div class="pay-empty">পরে অ্যাডমিন প্যানেল থেকে যুক্ত করার অপশন সংরক্ষিত</div>`}
+          </div>
+          ${item.val
+            ? `<button class="mini-btn accent" onclick="copyText('${escapeHtml(item.val)}', '${escapeHtml(item.label)} নম্বর কপি হয়েছে')">কপি</button>`
+            : `<span class="pill">Optional</span>`}
+        </div>
+      `).join("");
+
+      document.getElementById("socialCount").textContent = `${socials.length} Links`;
+      document.getElementById("socialList").innerHTML = socials.map(s => `
+        <a class="social-item" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">
+          <div class="social-left">
+            <div class="social-icon">${escapeHtml(s.icon || "🔗")}</div>
+            <div style="min-width:0;">
+              <div class="social-title">${escapeHtml(s.name)}</div>
+              <div class="social-sub">${escapeHtml(s.handle || s.url)}</div>
+            </div>
+          </div>
+          <span style="color:var(--muted);font-size:18px;">›</span>
+        </a>
+      `).join("");
+
+      const nidSec = document.getElementById("publicNidSection");
+      if (nid.publicVisible) {
+        nidSec.classList.remove("hidden");
+        document.getElementById("publicNidGrid").innerHTML = `
+          <div class="nid-cell"><div class="nid-k">NID NO</div><div class="nid-v">${escapeHtml(nid.nidNo)}</div></div>
+          <div class="nid-cell"><div class="nid-k">BLOOD GROUP</div><div class="nid-v">${escapeHtml(nid.bloodGroup)}</div></div>
+          <div class="nid-cell"><div class="nid-k">নাম (বাংলা)</div><div class="nid-v">${escapeHtml(nid.nameBn)}</div></div>
+          <div class="nid-cell"><div class="nid-k">Name (English)</div><div class="nid-v">${escapeHtml(nid.nameEn)}</div></div>
+          <div class="nid-cell"><div class="nid-k">পিতা</div><div class="nid-v">${escapeHtml(nid.father)}</div></div>
+          <div class="nid-cell"><div class="nid-k">মাতা</div><div class="nid-v">${escapeHtml(nid.mother)}</div></div>
+          <div class="nid-cell"><div class="nid-k">Date of Birth</div><div class="nid-v">${escapeHtml(nid.dob)}</div></div>
+          <div class="nid-cell"><div class="nid-k">প্রদানের তারিখ</div><div class="nid-v">${escapeHtml(nid.issueDate)}</div></div>
+          <div class="nid-cell full"><div class="nid-k">ঠিকানা</div><div class="nid-v">${escapeHtml(nid.address)}</div></div>
+        `;
+      } else {
+        nidSec.classList.add("hidden");
+      }
+    }
+
+    function downloadVCard() {
+      const { profile, contacts, highlightedProject } = state;
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${profile.nameEn};;;;`,
+        `FN:${profile.nameEn} (${profile.nameBn})`,
+        `TITLE:${profile.role}`,
+        contacts.phone1 ? `TEL;TYPE=CELL,VOICE:${contacts.phone1}` : "",
+        contacts.phone2 ? `TEL;TYPE=WORK,VOICE:${contacts.phone2}` : "",
+        contacts.email1 ? `EMAIL;TYPE=INTERNET:${contacts.email1}` : "",
+        contacts.email2 ? `EMAIL;TYPE=WORK:${contacts.email2}` : "",
+        `ADR;TYPE=HOME:;;${profile.location};;;;`,
+        highlightedProject.url ? `URL:${highlightedProject.url}` : "",
+        `NOTE:${profile.bio}`,
+        "END:VCARD"
+      ].filter(Boolean).join("\n");
+
+      const blob = new Blob([lines], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(profile.nameEn || "Mehedi_Hasan").replace(/\s+/g, "_")}.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("vCard (.vcf) ডাউনলোড হয়েছে");
+    }
+
+    function openInfoModal(title, html) {
+      document.getElementById("infoModalTitle").textContent = title;
+      document.getElementById("infoModalBody").innerHTML = html;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    document.getElementById("closeInfoModal").onclick = () => {
+      document.getElementById("infoModal").classList.remove("open");
+    };
+
+    document.getElementById("qrOpenBtn").onclick = () => {
+      const pageUrl = window.location.href;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(pageUrl)}`;
+      openInfoModal("QR Code & Card Link", `
+        <div style="text-align:center;">
+          <img src="${qrSrc}" alt="QR Code" style="border-radius:14px;background:#fff;padding:8px;max-width:220px;" />
+          <p style="font-size:12px;color:var(--muted);word-break:break-all;margin:10px 0;">${escapeHtml(pageUrl)}</p>
+          <button class="btn-primary" onclick="copyText('${escapeHtml(pageUrl)}', 'লিংক কপি হয়েছে')">লিংক কপি করুন</button>
+        </div>
+      `);
+    };
+
+    document.getElementById("shareBtn").onclick = async () => {
+      const shareData = {
+        title: `${state.profile.nameEn} (${state.profile.nameBn})`,
+        text: state.profile.role,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); return; } catch (e) {}
+      }
+      copyText(window.location.href, "কার্ড লিংক কপি হয়েছে");
+    };
+
+    document.getElementById("nfcTestBtn").onclick = () => {
+      openInfoModal("NFC Card Setup & Test", `
+        <p style="font-size:13px;color:#cbd5e1;margin-top:0;">আপনার এই ওয়েবসাইটের URLটি NFC কার্ডে রাইট করলে ফোনে টাচ করার সাথে সাথে এই ডিজিটাল কার্ডটি খুলবে।</p>
+        <div class="field">
+          <label>Current URL</label>
+          <input type="text" readonly value="${escapeHtml(window.location.href)}" />
+        </div>
+        <ol style="font-size:12.5px;color:var(--muted);padding-left:18px;margin:0 0 12px;">
+          <li>GitHub Pages-এ পাবলিশ করা live URL কপি করুন।</li>
+          <li>NFC Tools অ্যাপে <strong>Write → Add a record → URL/URI</strong> সিলেক্ট করে লিংক দিন।</li>
+          <li>ফোনের NFC অন রেখে কার্ডে টাচ করে রাইট ও টেস্ট করুন।</li>
+        </ol>
+        <button class="btn-primary" onclick="copyText('${escapeHtml(window.location.href)}', 'NFC লিংক কপি হয়েছে')">URL কপি করুন</button>
+      `);
+    };
+
+    document.getElementById("saveVcardBtn").onclick = downloadVCard;
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      if (unlocked) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminPanelView").classList.remove("hidden");
+        renderAdminTab();
+      } else {
+        document.getElementById("adminLoginView").classList.remove("hidden");
+        document.getElementById("adminPanelView").classList.add("hidden");
+        document.getElementById("adminPassInput").value = "";
+        setTimeout(() => document.getElementById("adminPassInput").focus(), 80);
+      }
+    }
+
+    document.getElementById("adminGearBtn").onclick = openAdminModal;
+    document.getElementById("closeAdminModal").onclick = () => {
+      document.getElementById("adminModal").classList.remove("open");
+    };
+
+    document.getElementById("adminLoginBtn").onclick = () => {
+      const val = document.getElementById("adminPassInput").value;
+      if (val === state.adminPassword) {
+        unlocked = true;
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminPanelView").classList.remove("hidden");
+        renderAdminTab();
+        showToast("অ্যাডমিন প্যানেল আনলক হয়েছে");
+      } else {
+        showToast("ভুল পাসওয়ার্ড");
+      }
+    };
+
+    document.querySelectorAll("#adminTabs .tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#adminTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderAdminTab();
+      };
+    });
+
+    function renderAdminTab() {
+      const box = document.getElementById("adminTabBody");
+      const { profile, contacts, highlightedProject, payments, socials, nid } = state;
+
+      if (activeTab === "profile") {
+        box.innerHTML = `
+          <div class="field"><label>নাম (English)</label><input id="ed_nameEn" value="${escapeHtml(profile.nameEn)}" /></div>
+          <div class="field"><label>নাম (বাংলা)</label><input id="ed_nameBn" value="${escapeHtml(profile.nameBn)}" /></div>
+          <div class="field"><label>পদবি / পরিচয়</label><input id="ed_role" value="${escapeHtml(profile.role)}" /></div>
+          <div class="field"><label>বায়ো</label><textarea id="ed_bio">${escapeHtml(profile.bio)}</textarea></div>
+          <div class="field"><label>ঠিকানা</label><input id="ed_location" value="${escapeHtml(profile.location)}" /></div>
+          <div class="field"><label>Avatar Image URL (ঐচ্ছিক)</label><input id="ed_avatarUrl" value="${escapeHtml(profile.avatarUrl)}" placeholder="https://..." /></div>
+          <div class="field"><label>কুইক ব্যাজ (কমা দিয়ে লিখুন)</label><input id="ed_pills" value="${escapeHtml((profile.pills || []).join(", "))}" /></div>
+        `;
+      } else if (activeTab === "contact") {
+        box.innerHTML = `
+          <div class="field"><label>মোবাইল নম্বর ১ (Call / WhatsApp / imo)</label><input id="ed_phone1" value="${escapeHtml(contacts.phone1)}" /></div>
+          <div class="field"><label>মোবাইল নম্বর ২ (Call / WhatsApp / imo)</label><input id="ed_phone2" value="${escapeHtml(contacts.phone2)}" /></div>
+          <div class="field"><label>ইমেইল ১</label><input id="ed_email1" value="${escapeHtml(contacts.email1)}" /></div>
+          <div class="field"><label>ইমেইল ২</label><input id="ed_email2" value="${escapeHtml(contacts.email2)}" /></div>
+        `;
+      } else if (activeTab === "project") {
+        box.innerHTML = `
+          <div class="field"><label>হাইলাইট ব্যাজ</label><input id="ed_projBadge" value="${escapeHtml(highlightedProject.badge)}" /></div>
+          <div class="field"><label>হাইলাইটেড প্রজেক্টের নাম</label><input id="ed_projTitle" value="${escapeHtml(highlightedProject.title)}" /></div>
+          <div class="field"><label>বিবরণ</label><textarea id="ed_projDesc">${escapeHtml(highlightedProject.desc)}</textarea></div>
+          <div class="field"><label>প্রজেক্ট লিংক</label><input id="ed_projUrl" value="${escapeHtml(highlightedProject.url)}" /></div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:12px 0;" />
+          <div class="field"><label>bKash নম্বর</label><input id="ed_bkash" value="${escapeHtml(payments.bkash)}" /></div>
+          <div class="field"><label>Nagad নম্বর (পরে যুক্ত করতে চাইলে দিন)</label><input id="ed_nagad" value="${escapeHtml(payments.nagad)}" placeholder="01XXXXXXXXX" /></div>
+          <div class="field"><label>Rocket নম্বর (পরে যুক্ত করতে চাইলে দিন)</label><input id="ed_rocket" value="${escapeHtml(payments.rocket)}" placeholder="01XXXXXXXXX" /></div>
+        `;
+      } else if (activeTab === "social") {
+        box.innerHTML = socials.map((s, idx) => `
+          <div class="card" style="padding:10px;margin-bottom:10px;">
+            <div class="field"><label>প্ল্যাটফর্মের নাম</label><input class="soc-name" data-i="${idx}" value="${escapeHtml(s.name)}" /></div>
+            <div class="field"><label>হ্যান্ডেল / সাবটাইটেল</label><input class="soc-handle" data-i="${idx}" value="${escapeHtml(s.handle)}" /></div>
+            <div class="field" style="margin-bottom:0;"><label>লিংক (URL)</label><input class="soc-url" data-i="${idx}" value="${escapeHtml(s.url)}" /></div>
+          </div>
+        `).join("");
+      } else if (activeTab === "nid") {
+        box.innerHTML = `
+          <div class="toggle-row">
+            <div>
+              <div style="font-size:13px;font-weight:800;">পাবলিক কার্ডে NID দেখান</div>
+              <div style="font-size:11.5px;color:var(--muted);">ডিফল্টভাবে OFF থাকে; শুধু আপনার অনুমোদনে ON হবে</div>
+            </div>
+            <input type="checkbox" id="ed_nidPublic" ${nid.publicVisible ? "checked" : ""} style="width:20px;height:20px;" />
+          </div>
+          <div class="field"><label>NID NO</label><input id="ed_nidNo" value="${escapeHtml(nid.nidNo)}" /></div>
+          <div class="field"><label>নাম (বাংলা)</label><input id="ed_nidBn" value="${escapeHtml(nid.nameBn)}" /></div>
+          <div class="field"><label>Name (English)</label><input id="ed_nidEn" value="${escapeHtml(nid.nameEn)}" /></div>
+          <div class="field"><label>পিতা</label><input id="ed_nidFather" value="${escapeHtml(nid.father)}" /></div>
+          <div class="field"><label>মাতা</label><input id="ed_nidMother" value="${escapeHtml(nid.mother)}" /></div>
+          <div class="field"><label>Date of Birth</label><input id="ed_nidDob" value="${escapeHtml(nid.dob)}" /></div>
+          <div class="field"><label>Blood Group</label><input id="ed_nidBg" value="${escapeHtml(nid.bloodGroup)}" /></div>
+          <div class="field"><label>জন্মস্থান</label><input id="ed_nidBp" value="${escapeHtml(nid.birthPlace)}" /></div>
+          <div class="field"><label>প্রদানের তারিখ</label><input id="ed_nidIssue" value="${escapeHtml(nid.issueDate)}" /></div>
+          <div class="field"><label>ঠিকানা</label><textarea id="ed_nidAddr">${escapeHtml(nid.address)}</textarea></div>
+          <div class="field"><label>নতুন Admin Password</label><input type="text" id="ed_adminPass" value="${escapeHtml(state.adminPassword)}" /></div>
+        `;
+      }
+    }
+
+    document.getElementById("saveAdminBtn").onclick = () => {
+      if (activeTab === "profile") {
+        state.profile.nameEn = document.getElementById("ed_nameEn").value.trim() || state.profile.nameEn;
+        state.profile.nameBn = document.getElementById("ed_nameBn").value.trim() || state.profile.nameBn;
+        state.profile.role = document.getElementById("ed_role").value.trim();
+        state.profile.bio = document.getElementById("ed_bio").value.trim();
+        state.profile.location = document.getElementById("ed_location").value.trim();
+        state.profile.avatarUrl = document.getElementById("ed_avatarUrl").value.trim();
+        state.profile.pills = document.getElementById("ed_pills").value.split(",").map(s => s.trim()).filter(Boolean);
+      } else if (activeTab === "contact") {
+        state.contacts.phone1 = document.getElementById("ed_phone1").value.trim();
+        state.contacts.phone2 = document.getElementById("ed_phone2").value.trim();
+        state.contacts.email1 = document.getElementById("ed_email1").value.trim();
+        state.contacts.email2 = document.getElementById("ed_email2").value.trim();
+      } else if (activeTab === "project") {
+        state.highlightedProject.badge = document.getElementById("ed_projBadge").value.trim();
+        state.highlightedProject.title = document.getElementById("ed_projTitle").value.trim();
+        state.highlightedProject.desc = document.getElementById("ed_projDesc").value.trim();
+        state.highlightedProject.url = document.getElementById("ed_projUrl").value.trim();
+        state.payments.bkash = document.getElementById("ed_bkash").value.trim();
+        state.payments.nagad = document.getElementById("ed_nagad").value.trim();
+        state.payments.rocket = document.getElementById("ed_rocket").value.trim();
+      } else if (activeTab === "social") {
+        document.querySelectorAll(".soc-name").forEach(el => {
+          const i = Number(el.dataset.i);
+          state.socials[i].name = el.value.trim();
+        });
+        document.querySelectorAll(".soc-handle").forEach(el => {
+          const i = Number(el.dataset.i);
+          state.socials[i].handle = el.value.trim();
+        });
+        document.querySelectorAll(".soc-url").forEach(el => {
+          const i = Number(el.dataset.i);
+          state.socials[i].url = el.value.trim();
+        });
+      } else if (activeTab === "nid") {
+        state.nid.publicVisible = document.getElementById("ed_nidPublic").checked;
+        state.nid.nidNo = document.getElementById("ed_nidNo").value.trim();
+        state.nid.nameBn = document.getElementById("ed_nidBn").value.trim();
+        state.nid.nameEn = document.getElementById("ed_nidEn").value.trim();
+        state.nid.father = document.getElementById("ed_nidFather").value.trim();
+        state.nid.mother = document.getElementById("ed_nidMother").value.trim();
+        state.nid.dob = document.getElementById("ed_nidDob").value.trim();
+        state.nid.bloodGroup = document.getElementById("ed_nidBg").value.trim();
+        state.nid.birthPlace = document.getElementById("ed_nidBp").value.trim();
+        state.nid.issueDate = document.getElementById("ed_nidIssue").value.trim();
+        state.nid.address = document.getElementById("ed_nidAddr").value.trim();
+        const newPass = document.getElementById("ed_adminPass").value.trim();
+        if (newPass) state.adminPassword = newPass;
+      }
+
+      persist();
+      renderAll();
+      showToast("পরিবর্তন সেভ হয়েছে");
+    };
+
+    document.getElementById("resetDefaultBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadData();
+      renderAll();
+      renderAdminTab();
+      showToast("ডিফল্ট ডাটায় রিসেট করা হয়েছে");
+    };
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    if (window.location.hash.toLowerCase() === "#admin") {
+      openAdminModal();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
